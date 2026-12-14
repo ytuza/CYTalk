@@ -1,94 +1,46 @@
-# 🗨️ Cytalk - Real-Time Chat App
+# CYTalk
 
-![App](screenshots/app.jpeg)
+Aplicación de chat móvil en tiempo real con React Native y Expo. Django REST Framework gestiona las cuentas y Django Channels entrega los mensajes por WebSocket. Puedes crear salas, compartir imágenes y reaccionar a mensajes. El proyecto también integra notificaciones push con Firebase Cloud Messaging.
 
-Cytalk es una aplicación de chat en tiempo real desarrollada con **Django**, **Django Channels**, **React Native (Expo)** y **Firebase**. Soporta mensajería instantánea, reacciones, subida de imágenes, notificaciones push y autenticación JWT. 🚀
+## Cómo se usa
 
-## 🌐 Demo local
+Inicia sesión, elige una sala y abre la conversación. Las capturas muestran el flujo en la aplicación.
 
-| Backend | Frontend |
-|--------|----------|
-| `http://127.0.0.1:8000/swagger/` | App Expo (localhost/IP en `ALLOWED_HOSTS`) |
+| Salas | Conversación | Imagen compartida |
+| --- | --- | --- |
+| ![Lista de salas](screenshots/rooms.jpeg) | ![Conversación en CYTalk](screenshots/chat.jpeg) | ![Imagen adjunta a un mensaje](screenshots/image.jpeg) |
 
----
+## Puesta en marcha local
 
-## 🔧 Tecnologías
-
-### Backend
-- 🐍 Python 3.12
-- 🧠 Django + DRF
-- 🔌 Django Channels (WebSockets)
-- 🛢️ PostgreSQL
-- 🔐 JWT (SimpleJWT)
-- ☁️ Firebase Admin SDK (FCM)
-- 📘 Swagger (`drf-yasg`)
-
-### Frontend (Expo)
-- ⚛️ React Native
-- 🧰 Redux Toolkit
-- 🧠 AsyncStorage
-- 📸 Expo Image Picker
-- 🔔 expo-notifications + FCM
-
----
-
-## ✅ Funcionalidades
-
-- ✅ Registro e inicio de sesión con imagen de perfil
-- ✅ Persistencia de sesión
-- ✅ Crear y entrar a salas dinámicamente
-- ✅ Envío de mensajes en tiempo real vía WebSocket
-- ✅ Subida de imágenes como mensajes
-- ✅ Reacciones (likes)
-- ✅ Notificaciones push cuando se recibe un mensaje
-- ✅ Documentación Swagger disponible
-- ✅ Modal de vista completa para imágenes
-
----
-
-## 📸 Capturas
-
-Puedes agregar capturas como:
-
-### Login
-![Login](screenshots/login.jpeg)
-### Home
-![Home](screenshots/home.jpeg)
-### Chat
-![Chat](screenshots/chat.jpeg)
-### Image
-![Image](screenshots/image.jpeg)
-### Rooms
-![Rooms](screenshots/rooms.jpeg)
-
-
----
-
-## 🚀 Cómo correrlo
-
-### 🐍 Backend
+El backend usa Python 3.12 y PostgreSQL. Instala sus dependencias en un entorno virtual desde la raíz del repositorio. El `pyproject.toml` contiene la configuración de formato.
 
 ```bash
-cd backend
-python -m venv env
-source env/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
+python3 -m venv .venv
+source .venv/bin/activate
+pip install Django djangorestframework djangorestframework-simplejwt channels daphne psycopg2-binary drf-yasg firebase-admin Pillow
 ```
 
-### 📱 Frontend (Expo)
+Crea una base PostgreSQL de desarrollo y ajusta `DATABASES` en [settings.py](cytalk_backend/settings.py) a tus datos locales. Luego aplica las migraciones e inicia el servidor:
 
 ```bash
-cd frontend
-npm install
+python manage.py migrate
+python manage.py runserver 0.0.0.0:8000
+```
+
+La API se puede explorar en `http://127.0.0.1:8000/swagger/` desde el equipo que ejecuta Django.
+
+En otra terminal, instala las dependencias del cliente:
+
+```bash
+cd cytalk_frontend
+npm ci
 npx expo start
 ```
 
----
+Configura las direcciones HTTP y WebSocket para que apunten al servidor de desarrollo. Desde un teléfono físico, usa la IP local del equipo que ejecuta Django y agrégala a `ALLOWED_HOSTS`. Las notificaciones push requieren la configuración de Firebase del backend y del cliente móvil. Las capturas permiten revisar el flujo sin esa configuración.
 
-## 👨‍💻 Autor
+## Código
 
-**Christian Ytuza**  
-💻 Fullstack Mobile & Web Developer  
-🌎 [cytuza.me](https://cytuza.me)
+El backend se inicia desde [manage.py](manage.py). Las salas y mensajes están en [chat](chat/) y las pantallas de Expo en [cytalk_frontend/src](cytalk_frontend/src/).
+
+**Christian Ytuza** · [Portafolio](https://ytuza.com/)
